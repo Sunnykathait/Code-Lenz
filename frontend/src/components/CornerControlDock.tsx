@@ -65,15 +65,16 @@ export const CornerControlDock: React.FC<CornerControlDockProps> = ({
   const canNext = hasTrace && currentStep < totalSteps - 1;
 
   return (
-    <div className="fixed top-11 right-0 z-40 flex flex-col items-end">
-      {/* Curved Top-Right Black Corner Section with White Buttons */}
+    <div className="relative z-30 flex w-full shrink-0 flex-col items-stretch border-b border-white/15 bg-black md:fixed md:top-11 md:right-0 md:z-40 md:w-auto md:items-end md:border-b-0 md:bg-transparent">
+      {/* Mobile full-width bar -> Desktop curved Top-Right Black Corner Section */}
       <div
-        className={`flex items-center gap-1.5 rounded-bl-[28px] border-b border-l border-white/25 bg-black pt-2 pr-3 pb-2.5 pl-5 ${
+        className={`flex flex-wrap items-center justify-between gap-1.5 bg-black px-3 py-2 md:flex-nowrap md:justify-start md:rounded-bl-[28px] md:border-b md:border-l md:border-white/25 md:pt-2 md:pr-3 md:pb-2.5 md:pl-5 ${
           theme === 'dark'
-            ? 'shadow-[0_14px_34px_rgba(0,0,0,0.95),-6px_10px_28px_rgba(255,255,255,0.18)]'
-            : 'shadow-[0_12px_30px_rgba(0,0,0,0.38),-4px_6px_16px_rgba(0,0,0,0.22)]'
+            ? 'md:shadow-[0_14px_34px_rgba(0,0,0,0.95),-6px_10px_28px_rgba(255,255,255,0.18)]'
+            : 'md:shadow-[0_12px_30px_rgba(0,0,0,0.38),-4px_6px_16px_rgba(0,0,0,0.22)]'
         }`}
       >
+        <div className="flex items-center gap-1.5">
         <button
           onClick={onRun}
           disabled={isExecuting}
@@ -128,6 +129,7 @@ export const CornerControlDock: React.FC<CornerControlDockProps> = ({
         <span className="px-1 font-mono text-[11px] font-semibold text-white/80">
           {hasTrace ? `${currentStep + 1}/${totalSteps}` : '0/0'}
         </span>
+        </div>
 
         <button
           onClick={() => setMenuOpen((v) => !v)}
@@ -145,7 +147,7 @@ export const CornerControlDock: React.FC<CornerControlDockProps> = ({
       {/* Expandable Black Settings Drawer */}
       {menuOpen && (
         <div
-          className={`mt-1.5 mr-2 w-64 space-y-2.5 rounded-2xl border border-white/25 bg-black p-3 text-xs text-white ${
+          className={`absolute top-full right-2 z-50 mt-1.5 w-64 max-w-[calc(100vw-1rem)] space-y-2.5 rounded-2xl border border-white/25 bg-black p-3 text-xs text-white md:static md:mr-2 ${
             theme === 'dark'
               ? 'shadow-[0_14px_34px_rgba(0,0,0,0.95),0_4px_22px_rgba(255,255,255,0.16)]'
               : 'shadow-[0_12px_30px_rgba(0,0,0,0.38),0_4px_14px_rgba(0,0,0,0.22)]'

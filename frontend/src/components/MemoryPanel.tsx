@@ -72,9 +72,9 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({
 
   return (
     <div className="flex h-full flex-col bg-white text-black dark:bg-black dark:text-white">
-      {/* Slim Memory Header (padded on right so top-right corner dock never overlaps) */}
-      <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 pr-[290px] pl-3 dark:border-white/15 dark:bg-[#080808]">
-        <div className="flex items-center gap-2 min-w-0">
+      {/* Slim Memory Header (padded on right on md+ so top-right corner dock never overlaps) */}
+      <div className="flex min-h-11 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 py-1.5 pr-3 pl-3 md:flex-nowrap md:py-0 md:pr-[290px] dark:border-white/15 dark:bg-[#080808]">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           <HardDrive className="h-3.5 w-3.5 shrink-0 text-neutral-700 dark:text-white" />
 
           {/* Section Switcher: Visual Layout / Memory Layout */}

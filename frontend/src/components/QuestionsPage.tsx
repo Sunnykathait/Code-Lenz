@@ -759,9 +759,9 @@ export const QuestionsPage: React.FC = () => {
   const totalSteps = trace?.steps.length ?? 0;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-black text-white">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-black text-white md:overflow-hidden">
       {/* Data Structures Section Selector + Execution Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-[#070707] px-4 py-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-[#070707] px-3 py-2 sm:px-4">
         {/* Data Structure Topics */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-white/50">
@@ -834,7 +834,7 @@ export const QuestionsPage: React.FC = () => {
                     <div
                       role="menu"
                       aria-label={`${sec.name} questions`}
-                      className="absolute left-0 top-full z-50 mt-1.5 w-80 rounded-xl border border-white/20 bg-[#0d0d0d] p-1.5 shadow-2xl"
+                      className="absolute left-0 top-full z-50 mt-1.5 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-white/20 bg-[#0d0d0d] p-1.5 shadow-2xl"
                     >
                       <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/45">
                         {sec.name} Questions
@@ -1049,16 +1049,16 @@ export const QuestionsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Split Workspace: Left = Question + Code Editor, Right = Visual Linked List + Pointer Tracker */}
-      <div ref={splitRef} className="flex min-h-0 flex-1 flex-col md:flex-row">
+      {/* Main Split Workspace: Left = Question + Code Editor, Right = Visual Data Structure */}
+      <div ref={splitRef} className="flex flex-col md:min-h-0 md:flex-1 md:flex-row">
         {/* LEFT: Question Prompt + Monaco Editor */}
         <div
-          style={{ width: `${leftWidthPct}%` }}
-          className="flex min-h-[340px] shrink-0 flex-col border-b border-white/15 bg-[#060606] md:min-h-0 md:border-b-0"
+          style={{ ['--left-w' as string]: `${leftWidthPct}%` }}
+          className="flex w-full shrink-0 flex-col border-b border-white/15 bg-[#060606] md:min-h-0 md:w-[var(--left-w)] md:border-b-0"
         >
           {/* Question Card */}
-          <div className="shrink-0 border-b border-white/15 bg-[#0a0a0a] px-4 py-3">
-            <div className="flex items-start justify-between gap-2">
+          <div className="shrink-0 border-b border-white/15 bg-[#0a0a0a] px-3 py-2.5 sm:px-4 sm:py-3">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setPromptCollapsed((c) => !c)}
@@ -1169,7 +1169,9 @@ export const QuestionsPage: React.FC = () => {
                               : 'e.g. 5, 15, 25, 35'
                         }
                         className={`${
-                          activeQuestion.expectedMode === 'stack' ? 'w-56' : 'w-36'
+                          activeQuestion.expectedMode === 'stack'
+                            ? 'min-w-[160px] flex-1 sm:w-56 sm:flex-none'
+                            : 'min-w-[120px] flex-1 sm:w-36 sm:flex-none'
                         } rounded border border-white/20 bg-black px-2 py-0.5 font-mono text-[11px] text-white focus:border-white focus:outline-none`}
                       />
                       {activeQuestion.expectedMode === 'stack' && (
@@ -1289,8 +1291,8 @@ export const QuestionsPage: React.FC = () => {
           )}
 
           {/* Slim Struct Reference Header (main() stays hidden) */}
-          <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#050505] px-4 py-1.5 font-mono text-[11px] text-white/55">
-            <span>
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-b border-white/10 bg-[#050505] px-3 py-1.5 font-mono text-[11px] text-white/55 sm:px-4">
+            <span className="break-all">
               {activeQuestion.expectedMode === 'stack'
                 ? 'struct Stack { int *data; int top; int capacity; };'
                 : language === 'cpp'
@@ -1303,7 +1305,7 @@ export const QuestionsPage: React.FC = () => {
           </div>
 
           {/* Monaco Editor */}
-          <div className="relative min-h-0 flex-1 bg-black">
+          <div className="relative h-[280px] bg-black sm:h-[320px] md:h-auto md:min-h-0 md:flex-1">
             <Editor
               height="100%"
               language={language === 'cpp' ? 'cpp' : 'c'}
@@ -1342,7 +1344,7 @@ export const QuestionsPage: React.FC = () => {
         </div>
 
         {/* RIGHT: Live Data Structure Visualizer */}
-        <div className="min-h-[360px] min-w-0 flex-1 md:min-h-0">
+        <div className="min-h-[420px] min-w-0 flex-1 md:min-h-0">
           {activeQuestion.expectedMode === 'stack' ? (
             <StackVisualizerPanel
               trace={trace}

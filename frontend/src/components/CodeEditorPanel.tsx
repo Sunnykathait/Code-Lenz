@@ -521,8 +521,8 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
   return (
     <div className="flex h-full flex-col bg-black text-white">
       {/* GCC / G++ IDE File Tab & Compiler Status Bar */}
-      <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-white/15 bg-[#080808] px-2.5">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="flex min-h-9 shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-white/15 bg-[#080808] px-2.5 py-1 md:flex-nowrap md:py-0">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           <div className="flex items-center gap-1.5 rounded-t border border-b-0 border-white/20 bg-black px-2.5 py-1 font-mono text-xs font-semibold text-white">
             <FileCode className="h-3.5 w-3.5 text-white" />
             <span>{language === 'cpp' ? 'main.cpp' : 'main.c'}</span>
@@ -587,7 +587,7 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
               const found = EXAMPLES.find((ex) => ex.id === e.target.value);
               if (found) onSelectExample(found);
             }}
-            className="max-w-[175px] appearance-none rounded border border-white/20 bg-[#111111] py-0.5 pr-6 pl-2 text-[11px] text-white outline-none hover:border-white/40 focus:border-white"
+            className="max-w-[140px] sm:max-w-[175px] appearance-none rounded border border-white/20 bg-[#111111] py-0.5 pr-6 pl-2 text-[11px] text-white outline-none hover:border-white/40 focus:border-white"
           >
             <option value="" disabled>
               Custom Code

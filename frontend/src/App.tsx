@@ -24,6 +24,19 @@ import { MemoryPanel } from './components/MemoryPanel';
 import { BottomPanel } from './components/BottomPanel';
 import { ByteInspectorModal } from './components/ByteInspectorModal';
 import { ExampleSelectorModal } from './components/ExampleSelectorModal';
+import { DesktopOnlyScreen } from './components/DesktopOnlyScreen';
+
+function isDesktopViewport(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.innerWidth < 900) return false;
+  if (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse) and (max-width: 1024px)').matches
+  ) {
+    return false;
+  }
+  return true;
+}
 
 const STARTER_CODE: Record<LanguageMode, string> = {
   c: `#include <stdio.h>
@@ -41,7 +54,7 @@ int main() {
 }`,
 };
 
-export function App() {
+function DesktopAppWorkspace() {
   const [activePage, setActivePage] = useState<AppPage>('home');
   const [code, setCode] = useState<string>(STARTER_CODE.c);
   const [language, setLanguage] = useState<LanguageMode>('c');
@@ -373,7 +386,7 @@ export function App() {
   const activeStep = trace && trace.steps.length > 0 ? trace.steps[currentStep] ?? null : null;
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-white text-black dark:bg-black dark:text-white">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-white text-black dark:bg-black dark:text-white">
       <Navbar activePage={activePage} onSelectPage={setActivePage} />
 
       {activePage === 'home' ? (
@@ -414,11 +427,13 @@ export function App() {
             onOpenExamples={() => setExamplesOpen(true)}
           />
 
+          {/* Scrollable stack on mobile (< md), fixed split workspace on desktop (md+) */}
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:overflow-hidden">
           {/* Left (Code Editor) + Horizontal Resizer + Right (Live Memory) */}
-          <div ref={workspaceRef} className="flex min-h-0 flex-1 flex-col md:flex-row">
+          <div ref={workspaceRef} className="flex flex-col md:min-h-0 md:flex-1 md:flex-row">
             <div
               style={{ ['--editor-w' as string]: `${editorWidthPct}%` }}
-              className="h-[46%] w-full shrink-0 md:h-full md:w-[var(--editor-w)]"
+              className="h-[340px] w-full shrink-0 border-b border-neutral-200 md:h-full md:w-[var(--editor-w)] md:border-b-0 dark:border-white/15"
             >
               <CodeEditorPanel
                 code={code}
@@ -470,7 +485,7 @@ export function App() {
               <GripVertical className="h-4 w-4" />
             </div>
 
-            <div className="min-h-0 min-w-0 flex-1">
+            <div className="min-h-[360px] min-w-0 flex-1 md:min-h-0">
               <MemoryPanel
                 trace={trace}
                 step={activeStep}
@@ -489,12 +504,15 @@ export function App() {
                 role="separator"
                 aria-orientation="horizontal"
                 title="Drag up or down to resize Terminal"
-                className="flex h-2 shrink-0 cursor-row-resize items-center justify-center border-t border-neutral-200 bg-neutral-100 text-neutral-500 transition hover:bg-neutral-300 hover:text-black dark:border-white/15 dark:bg-[#080808] dark:text-white/50 dark:hover:bg-white/15 dark:hover:text-white"
+                className="hidden h-2 shrink-0 cursor-row-resize items-center justify-center border-t border-neutral-200 bg-neutral-100 text-neutral-500 transition hover:bg-neutral-300 hover:text-black md:flex dark:border-white/15 dark:bg-[#080808] dark:text-white/50 dark:hover:bg-white/15 dark:hover:text-white"
               >
                 <GripHorizontal className="h-3.5 w-3.5" />
               </div>
 
-              <div style={{ height: `${bottomHeightPx}px` }} className="shrink-0">
+              <div
+                style={{ ['--bottom-h' as string]: `${bottomHeightPx}px` }}
+                className="h-[190px] shrink-0 md:h-[var(--bottom-h)]"
+              >
                 <BottomPanel
                   trace={trace}
                   step={activeStep}
@@ -506,6 +524,7 @@ export function App() {
               </div>
             </>
           )}
+          </div>
 
           {inspectedBlock && trace && (
             <ByteInspectorModal
@@ -525,6 +544,23 @@ export function App() {
       )}
     </div>
   );
+}
+
+export function App() {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() => isDesktopViewport());
+
+  useEffect(() => {
+    const update = () => setIsDesktop(isDesktopViewport());
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  if (!isDesktop) {
+    return <DesktopOnlyScreen />;
+  }
+
+  return <DesktopAppWorkspace />;
 }
 
 export default App;

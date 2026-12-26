@@ -114,7 +114,7 @@ export const StackVisualizerPanel: React.FC<StackVisualizerPanelProps> = ({
 
   return (
     <div className="flex h-full flex-col bg-[#050505] text-white">
-      <div className="relative flex-1 overflow-auto px-5 py-4">
+      <div className="relative flex-1 overflow-auto px-3 py-3 sm:px-5 sm:py-4">
         {/* Top Live Action Banner + Optional Console Toggle */}
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2 rounded-xl border border-white/15 bg-[#0a0a0a] px-3.5 py-2.5">
           <div className="min-w-0 flex-1">
@@ -337,7 +337,7 @@ export const StackVisualizerPanel: React.FC<StackVisualizerPanelProps> = ({
                         </motion.div>
 
                         {/* TOP pointer indicator aligned beside active top slot */}
-                        <div className="flex w-20 shrink-0 items-center justify-start">
+                        <div className="flex w-16 shrink-0 items-center justify-start sm:w-20">
                           {slot.isTop && (
                             <motion.div
                               layoutId="stack-top-pointer"

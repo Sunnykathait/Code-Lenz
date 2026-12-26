@@ -299,17 +299,21 @@ export const HomePage: React.FC = () => {
         className="relative z-10 h-full w-full snap-y snap-mandatory overflow-y-auto scroll-smooth"
       >
         {/* SCREEN 1: Left Outline Eye + Vision Prompt */}
-        <section className="flex h-full w-full snap-start items-center justify-start px-8 sm:px-16 md:px-24">
-          <div className="flex w-full flex-col items-start gap-8 md:flex-row md:items-center md:gap-14">
+        <section className="flex h-full w-full snap-start items-center justify-start px-5 sm:px-16 md:px-24">
+          <div className="flex w-full flex-col items-start gap-6 md:flex-row md:items-center md:gap-14">
             <div
               onPointerEnter={() => setIsEyeOpen(true)}
               onPointerLeave={() => {
                 setIsEyeOpen(false);
                 setHasPlayedFirstScan(true);
               }}
+              onClick={() => {
+                setIsEyeOpen((prev) => !prev);
+                setHasPlayedFirstScan(true);
+              }}
               role="img"
-              aria-label={isEyeOpen ? 'Open eye outline' : 'Closed eye outline — hover to open'}
-              className="group relative flex h-44 w-72 shrink-0 cursor-pointer items-center justify-center sm:h-48 sm:w-80"
+              aria-label={isEyeOpen ? 'Open eye outline' : 'Closed eye outline — hover or tap to open'}
+              className="group relative flex h-36 w-56 shrink-0 cursor-pointer items-center justify-center sm:h-48 sm:w-80"
             >
               <svg
                 viewBox="0 0 200 110"
@@ -392,7 +396,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="pointer-events-none select-none"
             >
-              <p className="text-4xl font-normal leading-tight tracking-wide text-black sm:text-6xl md:text-7xl dark:text-white">
+              <p className="text-3xl font-normal leading-tight tracking-wide text-black sm:text-6xl md:text-7xl dark:text-white">
                 what&apos;s your vision with this project ?
               </p>
             </motion.div>
@@ -400,16 +404,17 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SCREEN 2: Face starts on right -> slides to left while rotating & filling white, then shows text on right */}
-        <section className="flex h-full w-full snap-start items-center px-8 sm:px-16 md:px-24">
-          <div className="relative flex min-h-[260px] w-full items-center justify-end sm:min-h-[300px]">
+        <section className="flex h-full w-full snap-start items-center px-5 sm:px-16 md:px-24">
+          <div className="relative flex min-h-[220px] w-full items-center justify-end sm:min-h-[300px]">
             {/* Moving Face Container: slides smoothly from right side to left side */}
             <motion.div
               onPointerEnter={() => setIsHeadActivated(true)}
+              onClick={() => setIsHeadActivated(true)}
               role="img"
               aria-label={
                 isHeadActivated
                   ? 'Human head filled white facing right on left side — For you to understand.'
-                  : 'Human head outline facing left on right side — hover to activate'
+                  : 'Human head outline facing left on right side — hover or tap to activate'
               }
               initial={false}
               animate={{
@@ -422,7 +427,7 @@ export const HomePage: React.FC = () => {
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ perspective: 900 }}
-              className="absolute top-1/2 z-10 flex h-60 w-56 cursor-pointer items-center justify-center sm:h-72 sm:w-64"
+              className="absolute top-1/2 z-10 flex h-40 w-36 cursor-pointer items-center justify-center sm:h-64 sm:w-56 md:h-72 md:w-64"
             >
               <motion.svg
                 viewBox="0 0 220 240"
@@ -489,9 +494,9 @@ export const HomePage: React.FC = () => {
                 delay: isHeadActivated ? 1.5 : 0,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="pointer-events-none ml-auto select-none text-right"
+              className="pointer-events-none ml-auto max-w-[58%] select-none text-right sm:max-w-none"
             >
-              <p className="text-4xl font-normal leading-tight tracking-wide whitespace-nowrap text-black sm:text-5xl md:text-6xl lg:text-7xl dark:text-white">
+              <p className="text-3xl font-normal leading-tight tracking-wide text-black sm:whitespace-nowrap sm:text-5xl md:text-6xl lg:text-7xl dark:text-white">
                 For you to understand.
               </p>
             </motion.div>
@@ -501,9 +506,9 @@ export const HomePage: React.FC = () => {
         {/* SCREEN 3: Top text appears first -> 1s later crowd appears -> click 1s fades out top text, highlights learner glowing white & fades in "We want you to learn." */}
         <section
           ref={slide3Ref}
-          className="flex h-full w-full snap-start flex-col items-center justify-center px-8 sm:px-16 md:px-24"
+          className="flex h-full w-full snap-start flex-col items-center justify-center px-5 sm:px-16 md:px-24"
         >
-          <div className="relative flex w-full max-w-4xl flex-col items-center justify-center gap-7 select-none">
+          <div className="relative flex w-full max-w-4xl flex-col items-center justify-center gap-6 select-none sm:gap-7">
             {/* Top text fades out over 1 second on click */}
             <motion.p
               initial={false}
@@ -512,7 +517,7 @@ export const HomePage: React.FC = () => {
                 y: isCrowdActivated ? -12 : 0,
               }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none text-center text-3xl font-normal leading-tight tracking-wide text-black sm:text-5xl md:text-6xl dark:text-white"
+              className="pointer-events-none text-center text-2xl font-normal leading-tight tracking-wide text-black sm:text-5xl md:text-6xl dark:text-white"
             >
               We don&apos;t want you to compete.
             </motion.p>
@@ -742,7 +747,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none"
             >
-              <p className="text-center text-3xl font-normal leading-tight tracking-wide text-black sm:text-5xl md:text-6xl dark:text-white">
+              <p className="text-center text-2xl font-normal leading-tight tracking-wide text-black sm:text-5xl md:text-6xl dark:text-white">
                 We want you to learn.
               </p>
             </motion.div>
