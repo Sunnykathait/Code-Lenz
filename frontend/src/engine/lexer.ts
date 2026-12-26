@@ -202,7 +202,7 @@ export function tokenize(source: string): LexResult {
         directive += advance();
       }
       const trimmed = directive.trim();
-      const incMatch = /^#\s*include\s+[<"]([^>"]+)[>"]/.exec(trimmed);
+      const incMatch = /^#\s*include\s*[<"]([^>"]+)[>"]/.exec(trimmed);
       if (incMatch) {
         includes.push(incMatch[1]);
       } else {

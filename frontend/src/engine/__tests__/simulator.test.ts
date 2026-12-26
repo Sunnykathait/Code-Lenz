@@ -1172,4 +1172,18 @@ int main() {
       popped: [20],
     });
   });
+
+  it('supports #include directives without space before <...> or "..."', () => {
+    const code = `#include <stdio.h>
+#include<stdlib.h>
+
+int main() {
+    int *ptr = (int*)malloc(sizeof(int)*5);
+    return 0;
+}`;
+    const trace = simulateProgram(code, 'c');
+    expect(trace.compileError).toBeUndefined();
+    const lastStep = trace.steps[trace.steps.length - 1];
+    expect(lastStep.error).toBeUndefined();
+  });
 });
